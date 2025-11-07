@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:tasks/model/to_do_entity.dart';
 import 'package:tasks/theme.dart';
-import 'package:tasks/widgets/todo_view.dart';
 
 class SaveButton extends StatelessWidget {
   const SaveButton({
     super.key,
+    required this.list,
     required this.onEmptyChanged,
     required this.filled,
     required this.titleController,
@@ -12,6 +13,7 @@ class SaveButton extends StatelessWidget {
     required this.isFavorite,
   });
 
+  final List<ToDoEntity> list;
   final void Function(bool empty) onEmptyChanged;
   final bool filled;
   final TextEditingController titleController;
@@ -24,6 +26,7 @@ class SaveButton extends StatelessWidget {
       style: TextButton.styleFrom(foregroundColor: filled ? blue : Colors.grey),
       onPressed: () => filled
           ? saveToDo(
+              list: list,
               context: context,
               onEmptyChanged: onEmptyChanged,
               titleController: titleController,
@@ -39,6 +42,7 @@ class SaveButton extends StatelessWidget {
 // todo 를 생성하는 함수
 saveToDo({
   required BuildContext context,
+  required List<ToDoEntity> list,
   required void Function(bool) onEmptyChanged,
   required TextEditingController titleController,
   required TextEditingController descriptionController,

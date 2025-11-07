@@ -1,25 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:tasks/model/to_do_entity.dart';
 import 'package:tasks/widgets/todo_box.dart';
 
-class ToDoEntity {
-  ToDoEntity({
-    required this.title,
-    required this.description,
-    required this.isFavorite,
-    required this.isDone,
-  });
-
-  final String title;
-  final String? description;
-  bool isFavorite;
-  bool isDone;
-}
-
-List<ToDoEntity> list = []; // list = ToDoEntity 객체들로 이루어진 리스트
-
 class ToDoView extends StatefulWidget {
-  const ToDoView(this.empty, this.onEmptyChanged, {super.key});
+  const ToDoView(this.list, this.empty, this.onEmptyChanged, {super.key});
 
+  final List<ToDoEntity> list;
   final bool empty;
   final void Function(bool empty) onEmptyChanged;
 
@@ -32,10 +18,11 @@ class _ToDoViewState extends State<ToDoView> {
   Widget build(BuildContext context) {
     return Expanded(
       child: ListView.builder(
-        itemCount: list.length,
+        itemCount: widget.list.length,
         itemBuilder: (context, index) {
-          final ToDoEntity todo = list[index]; // todo = ToDoEntity 각 객체들
+          final ToDoEntity todo = widget.list[index]; // todo = ToDoEntity 각 객체들
           return ToDoBox(
+            list: widget.list,
             title: todo.title,
             description: todo.description,
             isFavorite: todo.isFavorite,
@@ -52,7 +39,7 @@ class _ToDoViewState extends State<ToDoView> {
             onDeleted: () {
               // todo 삭제 후 ToDoBox rebuild > 빈 리스트 여부 확인 후 HomePage rebuild
               setState(() {});
-              widget.onEmptyChanged(list.isEmpty);
+              widget.onEmptyChanged(widget.list.isEmpty);
             },
           );
         },

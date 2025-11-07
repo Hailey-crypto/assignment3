@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:tasks/model/to_do_entity.dart';
 import 'package:tasks/widgets/buttons/description_button.dart';
 import 'package:tasks/widgets/buttons/favorite_button.dart';
 import 'package:tasks/widgets/buttons/save_button.dart';
 
 class BottomSheet extends StatefulWidget {
-  const BottomSheet(this.empty, this.onEmptyChanged, {super.key});
+  const BottomSheet(this.list, this.empty, this.onEmptyChanged, {super.key});
 
+  final List<ToDoEntity> list;
   final bool empty;
   final void Function(bool empty) onEmptyChanged;
 
@@ -63,6 +65,7 @@ class _BottomSheetState extends State<BottomSheet> {
                       ? snackBar(context)
                       : saveToDo(
                           context: context,
+                          list: widget.list,
                           onEmptyChanged: widget.onEmptyChanged,
                           titleController: titleController,
                           descriptionController: descriptionController,
@@ -77,6 +80,7 @@ class _BottomSheetState extends State<BottomSheet> {
               spread
                   ? DescriptionField(
                       context: context,
+                      list: widget.list,
                       onEmptyChanged: widget.onEmptyChanged,
                       titleController: titleController,
                       descriptionController: descriptionController,
@@ -89,6 +93,7 @@ class _BottomSheetState extends State<BottomSheet> {
                   FavoriteButton(isFavorite, onFavoriteChanged),
                   Spacer(),
                   SaveButton(
+                    list: widget.list,
                     onEmptyChanged: widget.onEmptyChanged,
                     filled: filled,
                     titleController: titleController,
