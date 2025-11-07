@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tasks/model/to_do_entity.dart';
 import 'package:tasks/widgets/buttons/save_button.dart';
 
 class DescriptionButton extends StatefulWidget {
@@ -26,6 +27,7 @@ class _DescriptionButtonState extends State<DescriptionButton> {
 class DescriptionField extends StatelessWidget {
   const DescriptionField({
     super.key,
+    required this.list,
     required this.context,
     required this.onEmptyChanged,
     required this.titleController,
@@ -34,6 +36,7 @@ class DescriptionField extends StatelessWidget {
   });
 
   final BuildContext context;
+  final List<ToDoEntity> list;
   final void Function(bool) onEmptyChanged;
   final TextEditingController titleController;
   final TextEditingController descriptionController;
@@ -47,6 +50,7 @@ class DescriptionField extends StatelessWidget {
       maxLines: 5,
       onSubmitted: (value) => saveToDo(
         context: context,
+        list: list,
         onEmptyChanged: onEmptyChanged,
         titleController: titleController,
         descriptionController: descriptionController,

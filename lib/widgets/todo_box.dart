@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tasks/model/to_do_entity.dart';
 import 'package:tasks/pages/todo_detail_page.dart';
 import 'package:tasks/widgets/buttons/done_button.dart';
 import 'package:tasks/widgets/buttons/favorite_button.dart';
@@ -7,6 +8,7 @@ import 'package:tasks/widgets/delete_dialog.dart';
 class ToDoBox extends StatefulWidget {
   const ToDoBox({
     super.key,
+    required this.list,
     required this.title,
     required this.description,
     required this.isFavorite,
@@ -17,6 +19,7 @@ class ToDoBox extends StatefulWidget {
     required this.onDeleted,
   });
 
+  final List<ToDoEntity> list;
   final String title;
   final String? description;
   final bool isFavorite;
@@ -36,6 +39,7 @@ class _ToDoBoxState extends State<ToDoBox> {
     return GestureDetector(
       // 길게 탭 : 나만의 기능(To Do 삭제 기능) 실행
       onLongPress: () => deleteDialog(
+        list: widget.list,
         context: context,
         title: widget.title,
         index: widget.index,
